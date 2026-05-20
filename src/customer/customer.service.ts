@@ -9,7 +9,7 @@ import { CreateBookingDto } from './dto/create-booking.dto';
 import { MailerService } from '@nestjs-modules/mailer';
 import { PusherService } from '../pusher.service';
 import * as bcrypt from 'bcrypt';
-import axios from 'axios'; // 🌟 Pusher Beams API হিট করার জন্য Axios ইম্পোর্ট করা হয়েছে
+import axios from 'axios'; 
 
 @Injectable()
 export class CustomerService {
@@ -27,10 +27,10 @@ export class CustomerService {
     return new Date(year, month - 1, day);
   }
 
-  // 🚀 Pusher Beams API ফায়ারিং মেথড
+  
   private async sendBeamsNotification(title: string, body: string) {
-    const instanceId = '14a93161-ec71-4fc7-8525-b8deae1f33be'; // 🌟 আপনার অরিজিনাল বিমস আইডি
-    const secretKey = '1DDFAD21BFBD042E1C56227D55F04241D99816D53606382605A382B47EF356BC'; // 🌟 আপনার অরিজিনাল সিক্রেট কি
+    const instanceId = '14a93161-ec71-4fc7-8525-b8deae1f33be'; 
+    const secretKey = '1DDFAD21BFBD042E1C56227D55F04241D99816D53606382605A382B47EF356BC'; 
 
     try {
       await axios.post(
@@ -53,13 +53,13 @@ export class CustomerService {
           },
         }
       );
-      console.log(`✅ Pusher Beams: "${title}" নোটিফিকেশন সফলভাবে পাঠানো হয়েছে!`);
+      console.log(`✅ Pusher Beams: "${title}" Notification Sent Successfully!`);
     } catch (error: any) {
       console.error('❌ Pusher Beams Error:', error.response?.data || error.message);
     }
   }
 
-  // --- Profile Methods ---
+  
   async getProfile(username: string) {
     const user = await this.userRepository.findOne({ where: { username } });
     if (!user) {
@@ -102,7 +102,7 @@ export class CustomerService {
     };
   }
 
-  // --- SignUp Method ---
+ 
   async signUp(dto: any) {
     const { username, password } = dto;
     const existingUser = await this.userRepository.findOne({ where: { username } });
