@@ -5,14 +5,13 @@ import { ValidationPipe } from '@nestjs/common';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // ১. CORS Setup: ফ্রন্টএন্ড থেকে রিকোয়েস্ট অ্যালাউ করার জন্য
+  // CORS কনফিগারেশন আপডেট করা হয়েছে যেন লাইভ ও লোকাল সব রিকোয়েস্টই এলাও করে
   app.enableCors({
-    origin: ['http://localhost:3000', 'http://localhost:3001'],
+    origin: true, // এটি আপনার লোকালহোস্ট এবং ভবিষ্যতের লাইভ ফ্রন্টেন্ড লিংক দুটোকেই এক্সেপ্ট করবে
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     credentials: true,
   });
 
-  // ২. Global Validation Pipe: ইনকামিং ডাটা চেক করার জন্য
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -21,12 +20,12 @@ async function bootstrap() {
     }),
   );
 
-  // ৩. Server Listening
-  const PORT = 3000;
+  // ৩. Server Listening (Vercel-এর ডাইনামিক পোর্ট সাপোর্ট করার জন্য আপডেট করা হয়েছে)
+  const PORT = process.env.PORT || 3000;
   await app.listen(PORT);
 
   console.log('-------------------------------------------');
-  console.log(`🚀 Hotel Royal Backend: http://localhost:${PORT}`);
+  console.log(`🚀 Hotel Royal Backend is running on port: ${PORT}`);
   console.log('-------------------------------------------');
 }
 
