@@ -3,20 +3,20 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { MailerModule } from '@nestjs-modules/mailer';
 import { CustomerModule } from './customer/customer.module';
 import { AuthModule } from './auth/auth.module';
-import { PusherService } from './pusher.service'; // Pusher service import করলাম
+import { PusherService } from './pusher.service'; 
 
-@Global() // Global করার ফলে অন্য মডিউলে বারবার ইমপোর্ট করতে হবে না
+@Global() 
 @Module({
   imports: [
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: 'localhost',
-      port: 5432,
-      username: 'postgres',
-      password: 'student', 
-      database: 'hotel_db',
+      
+      url: 'postgresql://neondb_owner:npg_MPwzBi9f0mTX@ep-curly-glitter-ah6k9noz-pooler.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require',
       autoLoadEntities: true,
       synchronize: true, 
+      ssl: {
+        rejectUnauthorized: false, 
+      },
     }),
 
     MailerModule.forRoot({
@@ -37,7 +37,7 @@ import { PusherService } from './pusher.service'; // Pusher service import ক�
     CustomerModule,
     AuthModule,
   ],
-  providers: [PusherService], // PusherService এখানে রেজিস্টার করলাম
-  exports: [PusherService],   // যাতে অন্য সার্ভিস বা কন্ট্রোলার এটি ব্যবহার করতে পারে
+  providers: [PusherService], 
+  exports: [PusherService],   
 })
 export class AppModule {}
